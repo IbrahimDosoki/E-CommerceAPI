@@ -23,6 +23,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'type',
     ];
 
     /**
@@ -46,5 +47,21 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    // create isAdmin method
+    public function isAdmin(): bool
+    {
+        return $this->type === 'admin';
+    }
+    // isCustomer method
+    public function isCustomer(): bool
+    {
+        return $this->type === 'customer';  
+    }
+    // isDelivery method
+    public function isDelivery(): bool
+    {
+        return $this->type === 'delivery';
     }
 }

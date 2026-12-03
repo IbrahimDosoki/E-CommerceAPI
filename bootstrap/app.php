@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Middleware\EnsureUserIsAdmin;
+use App\Http\Middleware\EnsureUserIsCustomer;
+use App\Http\Middleware\EnsureUserIsDelivery;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -12,7 +15,12 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Register middleware with aliases
+        $middleware->alias([
+            'isAdmin' => EnsureUserIsAdmin::class,
+            'isCustomer' => EnsureUserIsCustomer::class,
+            'isDelivery' => EnsureUserIsDelivery::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
