@@ -14,12 +14,26 @@ class ProductController extends Controller
      */
     public function index()
     {
-        //
-        $products = Product::all();
+    
+        // display all records from the products table
+        // $products = Product::all(); 
+        // ===============
+        // display all records from the products table without global scope
+        // $products = Product::withoutGlobalScope('active')->get(); 
+        // ===============
+        // local filtering using scope method
+        // $products = Product::priceBetween(10, 100)->get();
+        // ===============
+        $products = Product::first();
+
+    
+
+        // // is active products only another method of  Global scope
+        // $products = $products->where('is_active', true);
         return response()->json([
             'success' => true,
             'message' => 'Products retrieved successfully',
-            'data' => $products
+            'data' => $products->formatted_name
         ], 200);
     }
 

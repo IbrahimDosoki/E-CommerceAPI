@@ -2,10 +2,12 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
 {
+    use HasFactory;
     // fillable attributes 
     protected $fillable = [
         'name',
@@ -21,5 +23,24 @@ class Product extends Model
     public function inStock()
     {
         return $this->stock > 0;
+    }
+
+    // Global scope for active product 
+    protected static function booted()
+    {
+        static::addGlobalScope('active', function ($query) {
+            $query->where('is_active', true);
+        });
+    }
+
+    public function scopePriceBetween($query, $min, $max)
+    {
+        return $query->whereBetween('price', [$min, $max]);
+    }
+
+    // Accessor for formatted name
+    public function getFormattedNameAttribute()
+    {
+        return ucwords($this->name);
     }
 }
