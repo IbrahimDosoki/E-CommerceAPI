@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\CheckPermission;
 use App\Http\Middleware\EnsureUserIsAdmin;
 use App\Http\Middleware\EnsureUserIsCustomer;
 use App\Http\Middleware\EnsureUserIsDelivery;
@@ -20,6 +21,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'isAdmin' => EnsureUserIsAdmin::class,
             'isCustomer' => EnsureUserIsCustomer::class,
             'isDelivery' => EnsureUserIsDelivery::class,
+            'permission' => CheckPermission::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

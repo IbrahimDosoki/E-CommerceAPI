@@ -16,5 +16,9 @@ use Illuminate\Support\Facades\Route;
 //     Route::get('/token', [AuthController::class, 'getAccessToken']);
 // });
 
+Route::get('/products', function() {
+    return response()->json(['message' => 'Products route']);
+})->middleware('auth:sanctum', 'permission:view products');
+
 
 include __DIR__ . '/auth.php';
