@@ -14,7 +14,7 @@ class ProductController extends Controller
      */
     public function index()
     {
-    
+
         // display all records from the products table
         // $products = Product::all(); 
         // ===============
@@ -26,7 +26,7 @@ class ProductController extends Controller
         // ===============
         $products = Product::first();
 
-    
+
 
         // // is active products only another method of  Global scope
         // $products = $products->where('is_active', true);
@@ -92,15 +92,15 @@ class ProductController extends Controller
             'is_active' => 'sometimes|boolean',
         ]);
 
-        if($request->has('name')) {
+        if ($request->has('name')) {
             $product->name = $request->name;
             $product->slug = Str::slug($request->name, '-');
         }
-        if($request->has('description')) $product->description = $request->description;
-        if($request->has('price')) $product->price = $request->price;
-        if($request->has('stock')) $product->stock = $request->stock;
-        if($request->has('sku')) $product->sku = $request->sku;
-        if($request->has('is_active')) $product->is_active = $request->is_active;
+        if ($request->has('description')) $product->description = $request->description;
+        if ($request->has('price')) $product->price = $request->price;
+        if ($request->has('stock')) $product->stock = $request->stock;
+        if ($request->has('sku')) $product->sku = $request->sku;
+        if ($request->has('is_active')) $product->is_active = $request->is_active;
 
         // update the product
         $product->save();
@@ -122,6 +122,82 @@ class ProductController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Product deleted successfully'
+        ], 200);
+    }
+
+    // undo soft delete product
+    public function undoDelete(Request $request, Product $product)
+    {
+        if ($request->user()->hasRole('admin')) {
+            $product->restore();
+            return response()->json([
+                'success' => true,
+                'message' => 'Product restored successfully',
+                'data' => $product
+            ], 200);
+        }
+        return response()->json([
+            'success' => false,
+            'message' => 'Unauthorized'
+        ], 403);
+    }
+
+    // permanent delete
+    public function permanentDelete(Request $request, Product $product)
+    {
+        if ($request->user()->hasRole('admin')) {
+            $product->forceDelete();
+            return response()->json([
+                'success' => true,
+                'message' => 'Product permanently deleted successfully'
+            ], 200);
+        }
+        return response()->json([
+            'success' => false,
+            'message' => 'Unauthorized'
+        ], 403);
+    }
+
+    // index of admin products 
+    public function adminIndex(Request $request)
+    {
+        // get all products (default)
+        $products = Product::withTrashed()->get();
+
+
+        if ($request->user()->hasRole('admin')) {
+            $products = Product::withTrashed()->get();
+            return response()->json([
+                'success' => true,
+                'message' => 'Products retrieved successfully',
+                'data' => $products
+            ], 200);
+        }
+        return response()->json([
+            'success' => false,
+            'message' => 'Unauthorized'
+        ], 403);
+    }
+
+    // Filter products by name , description, price
+    public function filter(Request $request)
+    {
+        $products = Product::query()
+            ->when($request->price_min, fn($query) => $query->where('price', '>=', $request->price_min))
+            ->when($request->price_max, fn($query) => $query->where('price', '<=', $request->price_max))
+            ->when($request->stock_min, fn($query) => $query->where('stock', '>=', $request->stock_min))
+            ->when($request->q, function ($query) use ($request) {
+                $query->where(function ($query) use ($request) {
+                    $query->where('name', 'like', '%' . $request->q . '%')
+                        ->orWhere('description', 'like', '%' . $request->q . '%');
+                });
+            })
+            ->get();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Products filtered successfully',
+            'data' => $products
         ], 200);
     }
 }
