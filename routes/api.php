@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\Auth\CustomerAuthController;
 use App\Http\Controllers\Api\Auth\DeliveryAuthController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ProductController;
+use App\Http\Controllers\CategoryController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -17,13 +18,17 @@ use Illuminate\Support\Facades\Route;
 //     Route::get('/token', [AuthController::class, 'getAccessToken']);
 // });
 
-Route::get('/products', function() {
-    return response()->json(['message' => 'Products route']);
-})->middleware('auth:sanctum', 'permission:view products');
 
+// Product routes
 Route::apiResource('products', ProductController::class)->only(['index', 'show']);
 Route::middleware(['auth:sanctum', 'permission:create products'])->group(function () {
     Route::apiResource('products', ProductController::class)->except(['index', 'show']);
+});
+
+// Category routes
+Route::apiResource('categories', CategoryController::class)->only(['index', 'show']);
+Route::middleware(['auth:sanctum', 'permission:create categories'])->group(function () {
+    Route::apiResource('categories', CategoryController::class)->except(['index', 'show']);
 });
 
 include __DIR__ . '/auth.php';
