@@ -1,0 +1,41 @@
+[33mcommit 9cf4ea34145f8baa045538cc5893f2ae06e247c5[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: IbrahimDosoki <ibrahimdosoki095@gmail.com>
+Date:   Sat Dec 5 14:12:58 2026 +0200
+
+    Categories Management
+
+[33mcommit 8e811cc12ae4f2b7d647f152165589dfb72a04fc[m
+Author: IbrahimDosoki <ibrahimdosoki095@gmail.com>
+Date:   Sat Dec 5 00:39:52 2026 +0200
+
+    Advanced soft Deletes + Filtering + Search Improvements
+
+[33mcommit d39142beb02231bdeaee0fb91cb50671c774456d[m
+Author: IbrahimDosoki <ibrahimdosoki095@gmail.com>
+Date:   Sat Dec 5 00:19:20 2026 +0200
+
+    Advanced concepts Accessors and Scopes (Clean Code)
+
+[33mcommit f8c224ca8615e0652a3ab1c0c362a35d77ef45a0[m
+Author: IbrahimDosoki <ibrahimdosoki095@gmail.com>
+Date:   Fri Dec 4 16:15:28 2026 +0200
+
+    Product Management migration, model, controller and routes
+
+[33mcommit c57384f86aef113bc66504c61555e7d1aaf62055[m
+Author: IbrahimDosoki <ibrahimdosoki095@gmail.com>
+Date:   Fri Dec 4 15:36:18 2026 +0200
+
+    Role-Based Authorization with Spatie Permission
+
+[33mcommit 4dd11d37edf58eba275a557afe0834e995ccb381[m
+Author: IbrahimDosoki <ibrahimdosoki095@gmail.com>
+Date:   Thu Dec 3 17:32:42 2026 +0200
+
+    this is the Auth Rules Admin , Customer and Delivery
+
+[33mcommit 2c6e719389f9adb919d4b8ae80d60ecfd571baab[m
+Author: IbrahimDosoki <ibrahimdosoki095@gmail.com>
+Date:   Thu Dec 3 16:46:54 2026 +0200
+
+    This is the first commit , and this is the Auth Controller Register, Login and  Logout functinos and routes

@@ -30,5 +30,5 @@ Route::apiResource('categories', CategoryController::class)->only(['index', 'sho
 Route::middleware(['auth:sanctum', 'permission:create categories'])->group(function () {
     Route::apiResource('categories', CategoryController::class)->except(['index', 'show']);
 });
-
+Route::get('/categories/{category}/products', [CategoryController::class, 'products']);
 include __DIR__ . '/auth.php';

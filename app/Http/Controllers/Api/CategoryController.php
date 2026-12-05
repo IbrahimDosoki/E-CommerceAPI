@@ -143,4 +143,15 @@ class CategoryController extends Controller
             'message' => 'Category deleted successfully',
         ]);
     }
+
+    // get all products in categories 
+    public function products(Category $category)
+    {
+        $category->load('products');
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Products of Category retrieved successfully',
+            'data' => $category->products
+        ]);
+    }
 }

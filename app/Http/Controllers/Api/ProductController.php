@@ -14,6 +14,8 @@ class ProductController extends Controller
      */
     public function index()
     {
+        // eager loading 
+        $products = Product::with('categories')->get();
 
         // display all records from the products table
         // $products = Product::all(); 
@@ -24,7 +26,7 @@ class ProductController extends Controller
         // local filtering using scope method
         // $products = Product::priceBetween(10, 100)->get();
         // ===============
-        $products = Product::first();
+        // $products = Product::first();
 
 
 
@@ -33,7 +35,7 @@ class ProductController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Products retrieved successfully',
-            'data' => $products->formatted_name
+            'data' => $products
         ], 200);
     }
 
@@ -51,10 +53,19 @@ class ProductController extends Controller
             'stock' => 'required|integer|min:0',
             'sku' => 'required|string|max:255|unique:products',
             'is_active' => 'boolean',
+            'categories' => 'array',
+            'categories.*' => 'exists:categories,id',
+
         ]);
 
         // create the product
         $product = Product::create($data);
+
+        // attack categories to the product
+        if ($request->has('categories')) {
+            $product->categories()->attach($request->categories);
+        }
+        $product->load('categories');
 
         return response()->json([
             'success' => true,
@@ -90,6 +101,8 @@ class ProductController extends Controller
             'stock' => 'sometimes|required|integer|min:0',
             'sku' => 'sometimes|required|string|max:255|unique:products,sku,' . $product->id,
             'is_active' => 'sometimes|boolean',
+            'categories' => 'sometimes|array',
+            'categories.*' => 'exists:categories,id',
         ]);
 
         if ($request->has('name')) {
@@ -104,6 +117,12 @@ class ProductController extends Controller
 
         // update the product
         $product->save();
+
+        // sync categories to the product
+        if ($request->has('categories')) {
+            $product->categories()->sync($request->categories);
+        }
+        $product->load('categories');
 
         return response()->json([
             'success' => true,
